@@ -32,3 +32,8 @@ Update_DRC/
 gerbers/
 production/
 *.zip
+
+# Freerouting / autorouter files
+*.ses
+*.dsn
+freerouting*
