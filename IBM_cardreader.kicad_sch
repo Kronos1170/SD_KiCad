@@ -5895,7 +5895,7 @@
 		)
 		(uuid "dc620919-d5ff-4713-8fe9-68b3ee7a044f")
 	)
-	(text "ANALOG BUFFER (rev Nov 2026):\nDescription: The common analog signal from the 64-channel\nanalog MUX (COM__) goes through U22B wired as a unity-gain\nbuffer to the ESP32 ADC (COM_). The programmable-gain stage\n(CD4066 IC2, R109-R112) was removed; R108 is a 0 ohm jumper.\nU22A still makes Vs/2 for the motor-signal amplifier.\n\nTLV9062SIDGSR - CMOS dual-opamp, low power with shutdown.\nUtilize shutdown (AMP_PWR) when ESP enters sleep mode."
+	(text "ANALOG BUFFER (rev Dec 2026):\nU22A buffers Vs/2 (Vh) for the motor-signal amplifier and the\nanalog mux. U22B (old gain amp) is unused: SHDN_B is tied to VSS\n(SHDN is active-low, so this keeps it off) and its IN+/IN-/OUT\npins are no-connect. The mux common (COM__) goes straight to the\nESP32 ADC (COM_) through R108 (0 ohm jumper).\n\nTLV9062SIDGSR - CMOS dual-opamp, low power with shutdown.\nUtilize shutdown (AMP_PWR, U22A) when ESP enters sleep mode."
 		(exclude_from_sim no)
 		(at 324.612 193.548 0)
 		(effects
@@ -5939,12 +5939,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2aa34a16-8fe3-4269-a16b-f0581521d345")
-	)
-	(junction
-		(at 327.66 218.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2afb756f-225f-4a2d-b696-8b684f086d90")
 	)
 	(junction
 		(at 113.03 213.36)
@@ -6312,16 +6306,6 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 223.52) (xy 368.3 223.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "132d7c6d-bba3-4abe-9453-b2ecbecaa9bd")
-	)
-	(wire
-		(pts
 			(xy 85.09 69.85) (xy 82.55 69.85)
 		)
 		(stroke
@@ -6629,16 +6613,6 @@
 			(type default)
 		)
 		(uuid "31436bee-aa9a-456a-b010-37bb020a48e6")
-	)
-	(wire
-		(pts
-			(xy 347.98 228.6) (xy 356.87 228.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "325001fd-ad21-46aa-b967-cede1864fe2b")
 	)
 	(wire
 		(pts
@@ -7912,16 +7886,6 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 218.44) (xy 327.66 226.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac8ac989-046d-4f4d-a39c-56db388ff96a")
-	)
-	(wire
-		(pts
 			(xy 118.11 62.23) (xy 118.11 49.53)
 		)
 		(stroke
@@ -8562,7 +8526,7 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 218.44) (xy 367.03 218.44)
+			(xy 367.03 218.44) (xy 372.11 218.44)
 		)
 		(stroke
 			(width 0)
@@ -8659,16 +8623,6 @@
 			(type default)
 		)
 		(uuid "f2eef0a6-a27b-4abf-b1e1-381e819fa4be")
-	)
-	(wire
-		(pts
-			(xy 368.3 218.44) (xy 368.3 223.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f348099e-021c-4443-9b43-a5dceaf1764f")
 	)
 	(wire
 		(pts
@@ -9261,7 +9215,7 @@
 		(uuid "57b74d20-a0e2-4a5b-8c47-e83744817d9f")
 	)
 	(label "COM__"
-		(at 356.87 228.6 0)
+		(at 372.11 218.44 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10220,7 +10174,7 @@
 		)
 		(uuid "f0469acb-d487-439a-a270-2c91e815ef2f")
 	)
-	(label "AMP_PWR"
+	(label "VSS"
 		(at 347.98 241.3 0)
 		(effects
 			(font
@@ -14156,6 +14110,18 @@
 	(no_connect
 		(at 229.87 157.48)
 		(uuid "f8d6a750-0dc1-4df2-89c9-96f14b6d8bcc")
+	)
+	(no_connect
+		(at 347.98 228.6)
+		(uuid "aad918fb-1630-49ab-81da-f68f3843481b")
+	)
+	(no_connect
+		(at 347.98 223.52)
+		(uuid "e1141cc9-d90e-4f49-a914-40e6ecb2c54d")
+	)
+	(no_connect
+		(at 327.66 226.06)
+		(uuid "e845590c-eaa3-41dd-91cc-8ac06522e6cb")
 	)
 	(label "VDC"
 		(at 50.8 212.09 0)
