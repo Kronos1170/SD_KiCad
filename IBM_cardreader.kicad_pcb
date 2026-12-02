@@ -41,7 +41,7 @@
 			)
 			(layer "F.Mask"
 				(type "Top Solder Mask")
-				(color "Green")
+				(color "Black")
 				(thickness 0.01)
 			)
 			(layer "F.Cu"
@@ -83,7 +83,7 @@
 			)
 			(layer "B.Mask"
 				(type "Bottom Solder Mask")
-				(color "Green")
+				(color "Black")
 				(thickness 0.01)
 			)
 			(layer "B.Paste"
@@ -57610,6 +57610,19 @@
 		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "00fb9e2f-5fb4-4cfa-8176-e41f6b67e50f")
+	)
+	(gr_text "sdmay27-42\nTMoss\nLog_In"
+		(at 166 277.5 0)
+		(layer "B.SilkS")
+		(uuid "bb0b3c46-066c-43a7-92c4-8d2f57fed2c2")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left bottom mirror)
+		)
 	)
 	(segment
 		(start 343.25 288.325)

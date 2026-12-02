@@ -33,7 +33,3 @@ gerbers/
 production/
 *.zip
 
-# Freerouting / autorouter files
-*.ses
-*.dsn
-freerouting*
